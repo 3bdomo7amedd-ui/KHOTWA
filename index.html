@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطوة | Khotwa - متجر الأحذية العصرية</title>
+    <!-- خط تجوال العربي العصري -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #111827;
+            --accent: #f97316; /* برتقالي عصري رياضي */
+            --accent-hover: #ea580c;
+            --whatsapp: #25D366;
+            --whatsapp-hover: #1ebe5d;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* شريط العروض العلوي */
+        .promo-bar {
+            background-color: var(--primary);
+            color: #fff;
+            text-align: center;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .promo-bar span {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* الهيدر */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            background: var(--accent);
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transform: rotate(-10deg);
+        }
+
+        .logo-text h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* شريط البحث */
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 40px 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        /* القسم الترحيبي Hero */
+        .hero {
+            background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+            color: #fff;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #d1d5db;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            font-size: 1.1rem;
+        }
+
+        /* أزرار الفلترة */
+        .filters {
+            max-width: 1200px;
+            margin: 30px auto 10px;
+            padding: 0 20px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* شبكة المنتجات */
+        .products-container {
+            max-width: 1200px;
+            margin: 20px auto 50px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            height: 240px;
+            background: #f3f4f6;
+            overflow: hidden;
+        }
+
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .product-card:hover .product-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .product-info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .product-price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            margin-right: 8px;
+            font-weight: 400;
+        }
+
+        /* اختيار الألوان */
+        .option-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .colors-list {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .color-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 1px #d1d5db;
+            transition: transform 0.2s;
+        }
+
+        .color-dot.selected {
+            transform: scale(1.15);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        /* اختيار المقاسات */
+        .sizes-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .size-box {
+            padding: 4px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .size-box.selected {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* زر الواتساب */
+        .whatsapp-btn {
+            margin-top: auto;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--whatsapp);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: var(--whatsapp-hover);
+        }
+
+        /* مميزات المتجر */
+        .features {
+            background: #fff;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+
+        .feature-item i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .feature-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* الفوتر */
+        footer {
+            background: var(--primary);
+            color: #9ca3af;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: #fff;
+        }
+
+        /* زر واتساب عائم */
+        .floating-wa {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: var(--whatsapp);
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 600px) {
+            .hero h2 { font-size: 1.7rem; }
+            .search-box { max-width: 100%; order: 3; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط العروض -->
+    <div class="promo-bar">
+        🔥 شحن مجاني عند طلب قطعتين أو أكثر | <span>معاينة كاملة قبل الاستلام</span>
+    </div>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-shoe-prints"></i></div>
+                <div class="logo-text">
+                    <h1>خطوة</h1>
+                    <span>KHOTWA STORE</span>
+                </div>
+            </a>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن اسم الكوتشي...">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الترحيبي -->
+    <section class="hero">
+        <h2>كل خطوة ليها ستايلها الخاص</h2>
+        <p>أحدث تشكيلة كوتشيات مستوردة وهاي كوبي بأعلى خامات وأفضل أسعار. اختر موديلك ومقاسك واطلب مباشرة عبر واتساب.</p>
+    </section>
+
+    <!-- أزرار التصنيفات -->
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all')">الكل</button>
+        <button class="filter-btn" onclick="filterProducts('كاجوال')">كاجوال</button>
+        <button class="filter-btn" onclick="filterProducts('رياضي')">رياضي / رانينج</button>
+        <button class="filter-btn" onclick="filterProducts('أبيض')">سنيكرز أبيض</button>
+    </div>
+
+    <!-- حاوية المنتجات -->
+    <main class="products-container" id="productsGrid">
+        <!-- سيتم توليد المنتجات هنا تلقائياً عبر JavaScript -->
+    </main>
+
+    <!-- مميزات المتجر -->
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fa-solid fa-box-open"></i>
+                <h3>معاينة قبل الدفع</h3>
+                <p>افحص الخامة والمقاس براحتك مع المندوب قبل دفع أي مبلغ.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-rotate-left"></i>
+                <h3>استبدال سهل للمقاسات</h3>
+                <p>لو المقاس مش مظبوط، تقدر تستبدله بكل سهولة خلال 7 أيام.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h3>توصيل سريع</h3>
+                <p>شحن سريع لجميع المحافظات حتى باب المنزل.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 لمتجر <strong>خطوة - Khotwa</strong> للأحذية</p>
+    </footer>
+
+    <!-- زر واتساب عائم للاستفسارات العامة -->
+    <a href="#" id="floatingWaBtn" class="floating-wa" title="تواصل معنا على واتساب">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // ==========================================
+        // 1. إعدادات المتجر (عدّل رقم الواتساب هنا)
+        // ==========================================
+        const WHATSAPP_NUMBER = "201020827043"; // اكتب رقمك بصيغة دولية بدون + (مثال: 201012345678)
+
+        // ==========================================
+        // 2. قائمة المنتجات (تقدر تعدل وتضيف براحتك هنا)
+        // ==========================================
+        const products = [
+            {
+                id: 1,
+                name: "نايك إير فورس أبيض كلاسيك",
+                category: "أبيض",
+                price: 850,
+                oldPrice: 1050,
+                badge: "الأكثر مبيعاً",
+                image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "أبيض سادة", hex: "#ffffff" },
+                    { name: "أبيض × أسود", hex: "#111827" }
+                ],
+                sizes: [41, 42, 43, 44, 45]
+            },
+            {
+                id: 2,
+                name: "أديداس ألترا بوست رانينج",
+                category: "رياضي",
+                price: 950,
+                oldPrice: 1200,
+                badge: "خصم 20%",
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "أحمر ناري", hex: "#dc2626" },
+                    { name: "أسود", hex: "#111827" },
+                    { name: "كحلي", hex: "#1e3a8a" }
+                ],
+                sizes: [40, 41, 42, 43, 44]
+            },
+            {
+                id: 3,
+                name: "نيو بالانس 550 كاجوال",
+                category: "كاجوال",
+                price: 900,
+                oldPrice: null,
+                badge: "وصل حديثاً",
+                image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "رمادي × أبيض", hex: "#9ca3af" },
+                    { name: "أخضر زيتي", hex: "#15803d" },
+                    { name: "بيج", hex: "#d6d3d1" }
+                ],
+                sizes: [41, 42, 43, 44]
+            },
+            {
+                id: 4,
+                name: "سنيكرز ستريت إيربان",
+                category: "كاجوال",
+                price: 780,
+                oldPrice: 920,
+                badge: null,
+                image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "أسود × أبيض", hex: "#1f2937" },
+                    { name: "جملي", hex: "#b45309" }
+                ],
+                sizes: [40, 41, 42, 43, 44, 45]
+            }
+        ];
+
+        // حفظ اختيارات العميل لكل كارت
+        const userSelections = {};
+
+        // ==========================================
+        // 3. دالة عرض المنتجات
+        // ==========================================
+        function renderProducts(items) {
+            const grid = document.getElementById("productsGrid");
+            grid.innerHTML = "";
+
+            if (items.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding: 40px; color:#6b7280;">لا توجد منتجات مطابقة لبحثك.</p>`;
+                return;
+            }
+
+            items.forEach(product => {
+                // تعيين قيم افتراضية لأول لون وأول مقاس
+                if (!userSelections[product.id]) {
+                    userSelections[product.id] = {
+                        color: product.colors[0].name,
+                        size: product.sizes[0]
+                    };
+                }
+
+                const badgeHTML = product.badge ? `<span class="badge">${product.badge}</span>` : "";
+                const oldPriceHTML = product.oldPrice ? `<span>${product.oldPrice} ج.م</span>` : "";
+
+                // توليد دوائر الألوان
+                const colorsHTML = product.colors.map((c, idx) => `
+                    <div class="color-dot ${idx === 0 ? 'selected' : ''}" 
+                         style="background-color: ${c.hex};" 
+                         title="${c.name}"
+                         onclick="selectColor(${product.id}, '${c.name}', this)">
+                    </div>
+                `).join("");
+
+                // توليد مربعات المقاسات
+                const sizesHTML = product.sizes.map((s, idx) => `
+                    <div class="size-box ${idx === 0 ? 'selected' : ''}" 
+                         onclick="selectSize(${product.id}, ${s}, this)">
+                         ${s}
+                    </div>
+                `).join("");
+
+                const card = `
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            ${badgeHTML}
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">${product.category}</div>
+                            <h3 class="product-title">${product.name}</h3>
+                            <div class="product-price">${product.price} ج.م ${oldPriceHTML}</div>
+                            
+                            <div class="option-label">اللون المتاح: <strong id="color-label-${product.id}">${product.colors[0].name}</strong></div>
+                            <div class="colors-list">${colorsHTML}</div>
+
+                            <div class="option-label">المقاس:</div>
+                            <div class="sizes-list">${sizesHTML}</div>
+
+                            <button class="whatsapp-btn" onclick="orderViaWhatsApp(${product.id})">
+                                <i class="fa-brands fa-whatsapp"></i> اطلب الآن عبر واتساب
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        // اختيار اللون
+        function selectColor(productId, colorName, element) {
+            userSelections[productId].color = colorName;
+            document.getElementById(`color-label-${productId}`).innerText = colorName;
+            
+            const parent = element.parentElement;
+            parent.querySelectorAll('.color-dot').forEach(dot => dot.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        // اختيار المقاس
+        function selectSize(productId, size, element) {
+            userSelections[productId].size = size;
+            
+            const parent = element.parentElement;
+            parent.querySelectorAll('.size-box').forEach(box => box.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        // إرسال الطلب على واتساب
+        function orderViaWhatsApp(productId) {
+            const product = products.find(p => p.id === productId);
+            const selection = userSelections[productId];
+
+            const message = `أهلاً متجر خطوة 👋\nحابب أطلب الكوتشي ده:\n\n` +
+                            `👟 *الموديل:* ${product.name}\n` +
+                            `🎨 *اللون:* ${selection.color}\n` +
+                            `📏 *المقاس:* ${selection.size}\n` +
+                            `💰 *السعر:* ${product.price} ج.م\n\n` +
+                            `ممكن تفاصيل التوصيل؟`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // فلترة حسب التصنيف
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (category === 'all') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                renderProducts(filtered);
+            }
+        }
+
+        // البحث الفوري
+        document.getElementById("searchInput").addEventListener("input", function(e) {
+            const term = e.target.value.toLowerCase();
+            const filtered = products.filter(p => p.name.toLowerCase().includes(term));
+            renderProducts(filtered);
+        });
+
+        // زر واتساب العائم
+        document.getElementById("floatingWaBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("أهلاً متجر خطوة، عندي استفسار بخصوص الكوتشيات المتاحة.")}`;
+
+        // تشغيل العرض عند فتح الصفحة
+        renderProducts(products);
+    </script>
+</body>
+</html>
